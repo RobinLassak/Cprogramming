@@ -1,4 +1,4 @@
-Bankomat
+# Bankomat
 
 Odevzdávejte jeden soubor s příponou .c. Úlohy odevzdané v archivu .rar nebo s jinou příponou nebudou akceptovány.
 
@@ -17,6 +17,7 @@ int main() {
 
   return 0;
 }
+
 Na začátku programu (ve funkci main) je vytvořená celočíselná proměnná, do které program načte číselnou částku ze vstupu. Co přesně dělá řádek s #include a scanf si vysvětlíme později. Prozatím Vám stačí vědět, že tento kód do proměnné hodnota načte číslo ze vstupu (vstup zadáte z klávesnice po spuštění programu).
 
 Nemusíte řešit kontrolu vstupu, tj. Váš program může předpokládat, že na vstupu bude vždy korektně zadáno celé číslo.
