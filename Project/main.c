@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 // Struktura pro jednotliveho hrace
 typedef struct
@@ -16,6 +17,16 @@ typedef struct
 
 } Player;
 
+// Funkce pro otevreni souboru
+FILE* OpenFile (char* filename, const char* mode) {
+    FILE* file = fopen(filename, mode);
+    if (file == NULL) {
+        printf("Nepodarilo se otevrit soubor %s.\n", filename);
+        exit(EXIT_FAILURE);
+    }
+    return file;
+}
+
 
 int main(int argc, char *argv[]) {
     // Kontrola zda-li jsou zadany vsechny vstupni parametry
@@ -27,6 +38,14 @@ int main(int argc, char *argv[]) {
     char *inputRecordFile = argv[1];
     char *inputAliasFile = argv[2];
     char *outputFile = argv[3];
+
+    // Otevreni vstupnich souboru
+    FILE* record_file = OpenFile(inputRecordFile, "r");
+    FILE* alias_file = OpenFile(inputAliasFile, "r");
+    
+    // Zavreni vstupnich souboru
+    fclose(record_file);
+    fclose(alias_file);
 
     return 0;
 }
