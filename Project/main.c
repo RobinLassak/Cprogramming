@@ -1,5 +1,22 @@
 #include <stdio.h>
 
+// Struktura pro jednotliveho hrace
+typedef struct
+{
+    int id;
+    char* name;
+    int kills;
+    int assistants;
+    int dead;
+    int matches;
+    int wins;
+    int loose;
+    int red_count;
+    int blue_count;
+
+} Player;
+
+
 int main(int argc, char *argv[]) {
     // Kontrola zda-li jsou zadany vsechny vstupni parametry
     if (argc != 4) {
