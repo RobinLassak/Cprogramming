@@ -62,6 +62,20 @@ bool ValidateAliasLine (const char* line) {
     return result;
 }
 
+// Funkce pro nacteni jednotlivych hracu ze souboru
+Player* LoadPlayers (FILE* input, int* playerCount) {
+    char buffer[256];
+    bool isValid = false;
+    while (fgets(buffer, sizeof(buffer), input) != NULL)
+    {
+        isValid = ValidateAliasLine(buffer);
+        if (isValid == false) {
+            printf("Soubor obsahuje nevalidni data.\n");
+            exit(EXIT_FAILURE);
+        }
+    }  
+}
+
 int main(int argc, char *argv[]) {
     // Kontrola zda-li jsou zadany vsechny vstupni parametry
     if (argc != 4) {
