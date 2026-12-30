@@ -6,21 +6,9 @@
 #include <errno.h>
 #include <limits.h>
 
-// Struktura pro jednotliveho hrace
-typedef struct
-{
-    int id;
-    char* name;
-    int kills;
-    int assists;
-    int deaths;
-    int matches;
-    int wins;
-    int losses;
-    int red_count;
-    int blue_count;
+#include "players.h"
 
-} Player;
+
 
 // Funkce pro otevreni souboru
 FILE* OpenFile (char* filename, const char* mode) {
