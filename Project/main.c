@@ -85,6 +85,7 @@ Player* LoadPlayers (FILE* input, int* playerCount) {
         isValid = ValidateAliasLine(buffer);
         if (isValid == false) {
             printf("Soubor obsahuje nevalidni data.\n");
+            FreePlayers(players, *playerCount);
             exit(EXIT_FAILURE);
         }
         char* comma = strchr(buffer, ',');
@@ -93,6 +94,7 @@ Player* LoadPlayers (FILE* input, int* playerCount) {
         char* copy = malloc((length + 1) * sizeof(char));
         if (copy == NULL) {
             printf("Neuspesna alokace pameti.\n");
+            FreePlayers(players, *playerCount);
             exit(EXIT_FAILURE);
         }
         strcpy(copy, name);
@@ -103,11 +105,13 @@ Player* LoadPlayers (FILE* input, int* playerCount) {
         playerID = strtol(buffer, NULL, 10);
         if (errno == ERANGE) {
             printf("ID hrace je mimo povoleny rozsah.\n");
+            FreePlayers(players, *playerCount);
             free(copy);
             exit(EXIT_FAILURE);
         } else {
             if (playerID > INT_MAX || playerID < INT_MIN) {
                 printf("ID hrace je mimo povoleny rozsah.\n");
+                FreePlayers(players, *playerCount);
                 free(copy);
                 exit(EXIT_FAILURE);
             } else {
@@ -118,6 +122,7 @@ Player* LoadPlayers (FILE* input, int* playerCount) {
         for (int i = 0; i < *playerCount; i++) {
             if (players[i].id == OnePlayer.id) {
                 printf("ID hrace jiz existuje.\n");
+                FreePlayers(players, *playerCount);
                 free(copy);
                 exit(EXIT_FAILURE);
             }
@@ -125,6 +130,7 @@ Player* LoadPlayers (FILE* input, int* playerCount) {
         Player* temp = realloc(players, (*playerCount + 1) * sizeof(Player));
         if (temp == NULL) {
             printf("Neuspesna alokace pameti.\n");
+            FreePlayers(players, *playerCount);
             free(copy);
             exit(EXIT_FAILURE);
         }
@@ -136,6 +142,8 @@ Player* LoadPlayers (FILE* input, int* playerCount) {
 }
 
 int main(int argc, char *argv[]) {
+    Player* players; // Pole vsech hracu
+    int count = 0; // Pocet vsech hracu
     // Kontrola zda-li jsou zadany vsechny vstupni parametry
     if (argc != 4) {
         printf("Zadan nepovoleny pocet argumentu.\n");
@@ -149,10 +157,16 @@ int main(int argc, char *argv[]) {
     // Otevreni vstupnich souboru
     FILE* record_file = OpenFile(inputRecordFile, "r");
     FILE* alias_file = OpenFile(inputAliasFile, "r");
+
+    // Zpracovani souboru s jmeny a id hracu
+    players = LoadPlayers(alias_file, &count);
     
     // Zavreni vstupnich souboru
     fclose(record_file);
     fclose(alias_file);
+
+    // Uvolneni pameti
+    FreePlayers(players, count);
 
     return 0;
 }
