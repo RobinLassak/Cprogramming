@@ -32,6 +32,14 @@ FILE* OpenFile (char* filename, const char* mode) {
     return file;
 }
 
+// Funkce pro uvolneni alokovane pameti
+void FreePlayers (Player* players, int playerCount) {
+    for (int i = 0; i < playerCount; i++) {
+        free(players[i].name);
+    }
+    free(players);
+}
+
 // Funkce pro validaci souboru s prezdivkami
 bool ValidateAliasLine (const char* line) {
     bool result = true;
