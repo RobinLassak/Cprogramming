@@ -6,6 +6,11 @@
 #include <stdbool.h>
 
 // Deklarace pouzitych funkci
-bool ValidateAliasLine (const char* line); // validace radku v souboru se jmeny hracu
+
+// Soubor se jmeny hracu
+bool ValidateAliasLine (const char* line); // validace radku
+
+// Soubor se statistikami ze zapasu
+bool ValidateMatchHeade (const char* line); // validace prvniho radku (match)
 
 #endif

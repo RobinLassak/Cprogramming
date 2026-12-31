@@ -34,3 +34,15 @@ bool ValidateAliasLine (const char* line) {
     }
     return result;
 }
+
+// Validace prvniho radku v souboru se statistikami ze zapasu
+bool ValidateMatchHeader (const char* line) {
+    bool result = false;
+    if (strcmp(line, "match") == 0 || strcmp(line, "match\n") == 0 || 
+    strcmp(line, "match\r\n") == 0) {
+        result = true;
+    } else {
+        result = false;
+    }
+    return result;
+}
