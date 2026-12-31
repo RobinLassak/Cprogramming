@@ -46,3 +46,32 @@ bool ValidateMatchHeader (const char* line) {
     }
     return result;
 }
+
+// Validace radku s ID hracu
+bool ValidateTeamIDs (const char* line) {
+    bool result = true;
+    bool digiFound = false;
+    int commaCount = 0;
+    if (strchr(line, ',') == NULL || line[0] == ',') {
+        result = false;
+    } else {
+        for (int i = 0; line[i] != '\0'; i++) {
+            if (line[i] == ',') {
+                if (digiFound == false) {
+                    result = false;
+                } 
+                commaCount++;
+                digiFound = false;
+            } else if (!isdigit((unsigned char)line[i]))
+            {
+                result = false;
+            } else {
+                digiFound = true;
+            }
+        }
+    }
+    if (commaCount != 2 || digiFound == false) {
+        result = false;
+    }
+    return result;
+}
