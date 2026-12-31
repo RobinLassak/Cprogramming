@@ -116,3 +116,20 @@ bool ValidateTeamStats (const char* line) {
     }
     return result;
 }
+
+// validace radku se jmenem viteze zapasu
+bool ValidateMatchWinner (const char* line) {
+    bool result = false;
+    if (strcmp(line, "red") == 0 || strcmp(line, "red\n") == 0 || 
+    strcmp(line, "red\r\n") == 0) {
+        result = true;
+    } else if (strcmp(line, "blue") == 0 || strcmp(line, "blue\n") == 0 || 
+    strcmp(line, "blue\r\n") == 0)
+    {
+        result = true;
+    } else {
+        result = false;
+    }
+    
+    return result;
+} 
