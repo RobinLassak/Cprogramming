@@ -33,6 +33,10 @@ int main(int argc, char *argv[]) {
 
     // Zpracovani souboru s jmeny a id hracu
     players = LoadPlayers(alias_file, &count);
+
+    for (int i = 0; i < count; i++) {
+        printf("ID Hrace: %d | Jmeno Hrace: %s\n", players[i].id, players[i].name);
+    }
     
     // Zavreni vstupnich souboru
     fclose(record_file);
