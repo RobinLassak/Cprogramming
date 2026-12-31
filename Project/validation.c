@@ -55,7 +55,7 @@ bool ValidateTeamIDs (const char* line) {
     if (strchr(line, ',') == NULL || line[0] == ',') {
         result = false;
     } else {
-        for (int i = 0; line[i] != '\0'; i++) {
+        for (int i = 0; line[i] != '\0' && line[i] != '\n' && line[i] != '\r'; i++) {
             if (line[i] == ',') {
                 if (digiFound == false) {
                     result = false;
