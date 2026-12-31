@@ -130,6 +130,5 @@ bool ValidateMatchWinner (const char* line) {
     } else {
         result = false;
     }
-    
     return result;
 } 
