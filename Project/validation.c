@@ -75,3 +75,44 @@ bool ValidateTeamIDs (const char* line) {
     }
     return result;
 }
+
+// Validace radku se statistikami zapasu
+bool ValidateTeamStats (const char* line) {
+    bool result = true;
+    bool digiFound = false;
+    int commaCount = 0;
+    int semicolonCount = 0;
+    if (strchr(line, ',') == NULL || line[0] == ',' || line[0] == ';') {
+        result = false; 
+    } else {
+        for (int i = 0; line[i] != '\0' && line[i] != '\n' && line[i] != '\r'; i++)
+        {
+            if (isdigit((unsigned char)line[i])) {
+                digiFound = true;
+            } else if (line[i] == ';')
+            {
+                if (digiFound == true) {
+                    semicolonCount++;
+                    digiFound = false;
+                } else {
+                    result = false;
+                }
+            } else if (line[i] == ',')
+            {
+                if (semicolonCount == 2 && digiFound == true) {
+                    commaCount++;
+                    semicolonCount = 0;
+                    digiFound = false;
+                } else {
+                    result = false;
+                }
+            } else {
+                result = false;
+            }
+        }
+    }
+    if (semicolonCount != 2 || digiFound == false || commaCount != 2) {
+        result = false;
+    }
+    return result;
+}

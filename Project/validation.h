@@ -15,4 +15,6 @@ bool ValidateMatchHeade (const char* line); // validace prvniho radku (match)
 
 bool ValidateTeamIDs (const char* line); // validace radku s id hracu
 
+bool ValidateTeamStats (const char* line); // validace radku se statistikami zapasu
+
 #endif
