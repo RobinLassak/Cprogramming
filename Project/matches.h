@@ -5,6 +5,8 @@
 
 #include <stdio.h>
 
+#include "players.h"
+
 typedef struct 
 {
     int id;
@@ -23,6 +25,6 @@ typedef struct
 } Match;
 
 // Deklarace pouzitych funkci
-Match* LoadMatches (FILE* input, int* matchCount);
+Match* LoadMatches (FILE* input, int* matchCount, Player* players, int playerCount);
 
 #endif

@@ -4,7 +4,9 @@
 #define VALIDATION_H
 
 #include <stdbool.h>
+
 #include "matches.h"
+#include "players.h"
 
 // Deklarace pouzitych funkci
 
@@ -22,5 +24,8 @@ bool ValidateMatchWinner (const char* line); // validace radku se jmenem viteze 
 
 // Kontrola duplicitniho ID v teamu
 bool ValidateDuplicityID (const Match* oneMatch);
+
+// Kontrola zda-li se ID hrace nachazi v seznamu hracu
+bool ValidateExistID (const Match* oneMatch, const Player* players, int playerCount);
 
 #endif

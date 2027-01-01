@@ -9,7 +9,7 @@
 #include "matches.h"
 #include "validation.h"
 
-Match* LoadMatches (FILE* input, int* matchCount) {
+Match* LoadMatches (FILE* input, int* matchCount, Player* players, int playerCount) {
     Match* matches = {0};
     *matchCount = 0;
     char buffer[256];
@@ -20,6 +20,7 @@ Match* LoadMatches (FILE* input, int* matchCount) {
         isValid = ValidateMatchHeader(buffer);
         if (isValid == false) {
             printf("Soubor obsahuje nevalidni data.\n");
+            FreePlayers(players, playerCount);
             free(matches);
             exit(EXIT_FAILURE);
         } else {
@@ -36,11 +37,13 @@ Match* LoadMatches (FILE* input, int* matchCount) {
                                     long playerID = strtol(start, &end, 10);
                                     if (errno == ERANGE) {
                                         printf("ID hrace je mimo povoleny rozsah.\n");
+                                        FreePlayers(players, playerCount);
                                         free(matches);
                                         exit(EXIT_FAILURE);
                                     } else {
                                         if (playerID > INT_MAX || playerID < INT_MIN) {
                                             printf("ID hrace je mimo povoleny rozsah.\n");
+                                            FreePlayers(players, playerCount);
                                             free(matches);
                                             exit(EXIT_FAILURE);
                                         } else {
@@ -63,12 +66,14 @@ Match* LoadMatches (FILE* input, int* matchCount) {
                                         errno = 0;
                                         long number = strtol(start, &end, 10);
                                         if (errno == ERANGE) {
-                                            printf("ID hrace je mimo povoleny rozsah.\n");
+                                            printf("Statistika hrace je mimo povoleny rozsah.\n");
+                                            FreePlayers(players, playerCount);
                                             free(matches);
                                             exit(EXIT_FAILURE);
                                         } else {
                                             if (number > INT_MAX || number < INT_MIN) {
-                                                printf("ID hrace je mimo povoleny rozsah.\n");
+                                                printf("Statistika hrace je mimo povoleny rozsah.\n");
+                                                FreePlayers(players, playerCount);
                                                 free(matches);
                                                 exit(EXIT_FAILURE);
                                             } else {
@@ -106,11 +111,13 @@ Match* LoadMatches (FILE* input, int* matchCount) {
                                     long playerID = strtol(start, &end, 10);
                                     if (errno == ERANGE) {
                                         printf("ID hrace je mimo povoleny rozsah.\n");
+                                        FreePlayers(players, playerCount);
                                         free(matches);
                                         exit(EXIT_FAILURE);
                                     } else {
                                         if (playerID > INT_MAX || playerID < INT_MIN) {
                                             printf("ID hrace je mimo povoleny rozsah.\n");
+                                            FreePlayers(players, playerCount);
                                             free(matches);
                                             exit(EXIT_FAILURE);
                                         } else {
@@ -133,12 +140,14 @@ Match* LoadMatches (FILE* input, int* matchCount) {
                                         errno = 0;
                                         long number = strtol(start, &end, 10);
                                         if (errno == ERANGE) {
-                                            printf("ID hrace je mimo povoleny rozsah.\n");
+                                            printf("Statistika hrace je mimo povoleny rozsah.\n");
+                                            FreePlayers(players, playerCount);
                                             free(matches);
                                             exit(EXIT_FAILURE);
                                         } else {
                                             if (number > INT_MAX || number < INT_MIN) {
-                                                printf("ID hrace je mimo povoleny rozsah.\n");
+                                                printf("Statistika hrace je mimo povoleny rozsah.\n");
+                                                FreePlayers(players, playerCount);
                                                 free(matches);
                                                 exit(EXIT_FAILURE);
                                             } else {
@@ -182,11 +191,13 @@ Match* LoadMatches (FILE* input, int* matchCount) {
                     }
                     if (isValid == false) {
                         printf("Soubor obsahuje nevalidni data.\n");
+                        FreePlayers(players, playerCount);
                         free(matches);
                         exit(EXIT_FAILURE);
                     }
                 } else {
                     printf("Nepodarilo se nacist data\n");
+                    FreePlayers(players, playerCount);
                     free(matches);
                     exit(EXIT_FAILURE);
                 }   
@@ -194,6 +205,14 @@ Match* LoadMatches (FILE* input, int* matchCount) {
             isValid = ValidateDuplicityID (&oneMatch);
             if (isValid == false) {
                 printf("Zapas obsahuje duplicitni ID hrace.\n");
+                FreePlayers(players, playerCount);
+                free(matches);
+                exit(EXIT_FAILURE);
+            }
+            isValid = ValidateExistID(&oneMatch, players, playerCount);
+            if (isValid == false) {
+                printf("Zapasu se zucastnil hrac s neexistujicim ID.\n");
+                FreePlayers(players, playerCount);
                 free(matches);
                 exit(EXIT_FAILURE);
             }

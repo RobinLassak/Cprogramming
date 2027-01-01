@@ -150,3 +150,26 @@ bool ValidateDuplicityID (const Match* oneMatch) {
     }
     return result;
 }
+
+// Kontrola zda-li se ID hrace nachazi v seznamu hracu
+bool ValidateExistID (const Match* oneMatch, const Player* players, int playerCount) {
+    bool result = true;
+    int all_id[6];
+    for (int i = 0; i < 3; i++) {
+        all_id[i] = oneMatch->red_team[i].id;
+        all_id[i + 3] = oneMatch->blue_team[i].id;
+    }
+    for (int i = 0; i < 6; i++) {
+        bool idFound = false;
+        for (int j = 0; j < playerCount; j++) {
+            if (all_id[i] == players[j].id) {
+                idFound = true;
+                break;
+            }
+        }
+        if (idFound == false) {
+            result = false;
+        }
+    }
+    return result;
+}
