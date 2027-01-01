@@ -132,3 +132,21 @@ bool ValidateMatchWinner (const char* line) {
     }
     return result;
 } 
+
+// Kontrola duplicitniho ID v teamu
+bool ValidateDuplicityID (const Match* oneMatch) {
+    bool result = true;
+    int all_id[6];
+    for (int i = 0; i < 3; i++) {
+        all_id[i] = oneMatch->red_team[i].id;
+        all_id[i + 3] = oneMatch->blue_team[i].id;
+    }
+    for (int i = 0; i < 6; i++) {
+        for (int j = i + 1; j < 6; j++) {
+            if (all_id[i] == all_id[j]) {
+                result = false;
+            }
+        }
+    }
+    return result;
+}

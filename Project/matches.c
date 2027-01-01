@@ -191,6 +191,12 @@ Match* LoadMatches (FILE* input, int* matchCount) {
                     exit(EXIT_FAILURE);
                 }   
             }
+            isValid = ValidateDuplicityID (&oneMatch);
+            if (isValid == false) {
+                printf("Zapas obsahuje duplicitni ID hrace.\n");
+                free(matches);
+                exit(EXIT_FAILURE);
+            }
         }
     }
 }
