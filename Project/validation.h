@@ -11,7 +11,7 @@
 bool ValidateAliasLine (const char* line); // validace radku
 
 // Soubor se statistikami ze zapasu
-bool ValidateMatchHeade (const char* line); // validace prvniho radku (match)
+bool ValidateMatchHeader (const char* line); // validace prvniho radku (match)
 
 bool ValidateTeamIDs (const char* line); // validace radku s id hracu
 
