@@ -6,7 +6,10 @@
 #include "matches.h"
 #include "players.h"
 
-// Funkce pro vypocet statistik jednotliveho hrace
+// Funkce pro vypocet hlavnich statistik
 void CalculatePlayerStats (Player* players, int playerCount, const Match* matches, int matchCount);
+
+// Funkce pro vypocet doplnkovych statistik
+void CalculateAdditionalStats (Player* players, int playerCount);
 
 #endif

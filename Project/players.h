@@ -18,6 +18,9 @@ typedef struct
     int losses;
     int red_count;
     int blue_count;
+    double kda;
+    double win_rate;
+    double avg_kills;
 
 } Player;
 

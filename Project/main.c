@@ -43,6 +43,9 @@ int main(int argc, char *argv[]) {
     // Vypocet hlavnich statistik pro vsechny hrace
     CalculatePlayerStats(players, playerCount, matches, matchCount);
 
+    // Vypocet doplnkovych statistik pro vsechny hrace
+    CalculateAdditionalStats(players, playerCount);
+
     // Testy
     for (int i = 0; i < playerCount; i++) {
         printf("ID hrace: %d\n", players[i].id);
