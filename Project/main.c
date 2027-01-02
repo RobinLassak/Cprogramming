@@ -44,18 +44,18 @@ int main(int argc, char *argv[]) {
     CalculatePlayerStats(players, playerCount, matches, matchCount);
 
     // Testy
-    for (int i = 0; i < matchCount; i++) {
-        printf("Red team:\n");
-        for (int j = 0; j < 3; j++) {
-            printf("ID: %d | kills: %d | assists: %d | deaths: %d\n", matches[i].red_team[j].id, matches[i].red_team[j].kills,
-            matches[i].red_team[j].assists, matches[i].red_team[j].deaths);
-        }
-        printf("Blue team:\n");
-        for (int j = 0; j < 3; j++) {
-            printf("ID: %d | kills: %d | assists: %d | deaths: %d\n", matches[i].blue_team[j].id, matches[i].blue_team[j].kills,
-            matches[i].blue_team[j].assists, matches[i].blue_team[j].deaths);   
-        }
-        printf("Winner: %d\n", matches[i].winner);
+    for (int i = 0; i < playerCount; i++) {
+        printf("ID hrace: %d\n", players[i].id);
+        printf("Jmeno hrace: %s\n", players[i].name);
+        printf("Pocet zabiti: %d\n", players[i].kills);
+        printf("Pocet asistenci: %d\n", players[i].assists);
+        printf("Pocet smrti: %d\n", players[i].deaths);
+        printf("Pocet vitezstvi: %d\n", players[i].wins);
+        printf("Pocet proher: %d\n", players[i].losses);
+        printf("Pocet zapasu: %d\n", players[i].matches);
+        printf("Pocet zapasu za cervene: %d\n", players[i].red_count);
+        printf("Pocet zapasu za modre: %d\n", players[i].blue_count);
+        printf("---------------------\n");
     }
     
     // Zavreni vstupnich souboru
