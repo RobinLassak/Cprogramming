@@ -39,8 +39,18 @@ int main(int argc, char *argv[]) {
     players = LoadPlayers(alias_file, &playerCount);
     matches = LoadMatches(record_file, &matchCount, players, playerCount);
 
-    for (int i = 0; i < playerCount; i++) {
-        printf("ID Hrace: %d | Jmeno Hrace: %s\n", players[i].id, players[i].name);
+    for (int i = 0; i < matchCount; i++) {
+        printf("Red team:\n");
+        for (int j = 0; j < 3; j++) {
+            printf("ID: %d | kills: %d | assists: %d | deaths: %d\n", matches[i].red_team[j].id, matches[i].red_team[j].kills,
+            matches[i].red_team[j].assists, matches[i].red_team[j].deaths);
+        }
+        printf("Blue team:\n");
+        for (int j = 0; j < 3; j++) {
+            printf("ID: %d | kills: %d | assists: %d | deaths: %d\n", matches[i].blue_team[j].id, matches[i].blue_team[j].kills,
+            matches[i].blue_team[j].assists, matches[i].blue_team[j].deaths);   
+        }
+        printf("Winner: %d\n", matches[i].winner);
     }
     
     // Zavreni vstupnich souboru
