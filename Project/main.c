@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "players.h"
+#include "matches.h"
 
 // Funkce pro otevreni souboru
 FILE* OpenFile (char* filename, const char* mode) {
@@ -16,7 +17,10 @@ FILE* OpenFile (char* filename, const char* mode) {
 
 int main(int argc, char *argv[]) {
     Player* players; // Pole vsech hracu
-    int count = 0; // Pocet vsech hracu
+    Match* matches; // Pole vsech zapasu
+    int playerCount = 0; // Pocet vsech hracu
+    int matchCount = 0; // Pocet vsech zapasu
+
     // Kontrola zda-li jsou zadany vsechny vstupni parametry
     if (argc != 4) {
         printf("Zadan nepovoleny pocet argumentu.\n");
@@ -31,10 +35,11 @@ int main(int argc, char *argv[]) {
     FILE* record_file = OpenFile(inputRecordFile, "r");
     FILE* alias_file = OpenFile(inputAliasFile, "r");
 
-    // Zpracovani souboru s jmeny a id hracu
-    players = LoadPlayers(alias_file, &count);
+    // Zpracovani vstupnich souboru 
+    players = LoadPlayers(alias_file, &playerCount);
+    matches = LoadMatches(record_file, &matchCount, players, playerCount);
 
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < playerCount; i++) {
         printf("ID Hrace: %d | Jmeno Hrace: %s\n", players[i].id, players[i].name);
     }
     
@@ -43,7 +48,8 @@ int main(int argc, char *argv[]) {
     fclose(alias_file);
 
     // Uvolneni pameti
-    FreePlayers(players, count);
+    FreePlayers(players, playerCount);
+    free(matches);
 
     return 0;
 }

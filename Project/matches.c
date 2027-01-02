@@ -10,7 +10,7 @@
 #include "validation.h"
 
 Match* LoadMatches (FILE* input, int* matchCount, Player* players, int playerCount) {
-    Match* matches = {0};
+    Match* matches = NULL;
     *matchCount = 0;
     char buffer[256];
     bool isValid = false;
@@ -216,6 +216,17 @@ Match* LoadMatches (FILE* input, int* matchCount, Player* players, int playerCou
                 free(matches);
                 exit(EXIT_FAILURE);
             }
+            Match* temp = realloc(matches, (*matchCount + 1) * sizeof(Match));
+            if (temp == NULL) {
+                printf("Neuspesna alokace pameti.\n");
+                FreePlayers(players, playerCount);
+                free(matches);
+                exit(EXIT_FAILURE);
+            }
+            matches = temp;
+            matches[*matchCount] = oneMatch;
+            (*matchCount)++;
         }
     }
+    return matches;
 }
