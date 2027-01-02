@@ -4,6 +4,7 @@
 
 #include "players.h"
 #include "matches.h"
+#include "statistic.h"
 
 // Funkce pro otevreni souboru
 FILE* OpenFile (char* filename, const char* mode) {
@@ -39,6 +40,10 @@ int main(int argc, char *argv[]) {
     players = LoadPlayers(alias_file, &playerCount);
     matches = LoadMatches(record_file, &matchCount, players, playerCount);
 
+    // Vypocet hlavnich statistik pro vsechny hrace
+    CalculatePlayerStats(players, playerCount, matches, matchCount);
+
+    // Testy
     for (int i = 0; i < matchCount; i++) {
         printf("Red team:\n");
         for (int j = 0; j < 3; j++) {
