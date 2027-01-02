@@ -58,6 +58,9 @@ int main(int argc, char *argv[]) {
         printf("Pocet zapasu: %d\n", players[i].matches);
         printf("Pocet zapasu za cervene: %d\n", players[i].red_count);
         printf("Pocet zapasu za modre: %d\n", players[i].blue_count);
+        printf("KDA hrace: %.2f\n", players[i].kda);
+        printf("Avg kills hrace: %.2f\n", players[i].avg_kills);
+        printf("Win rate hrace: %.2f\n", players[i].win_rate);
         printf("---------------------\n");
     }
     
