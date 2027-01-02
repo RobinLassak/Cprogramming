@@ -5,12 +5,13 @@
 #include "players.h"
 #include "matches.h"
 #include "statistic.h"
+#include "report.h"
 
 // Funkce pro otevreni souboru
 FILE* OpenFile (char* filename, const char* mode) {
     FILE* file = fopen(filename, mode);
     if (file == NULL) {
-        printf("Nepodarilo se otevrit soubor %s.\n", filename);
+        printf("Nepodarilo se otevrit vstupni soubor %s.\n", filename);
         exit(EXIT_FAILURE);
     }
     return file;
@@ -46,27 +47,24 @@ int main(int argc, char *argv[]) {
     // Vypocet doplnkovych statistik pro vsechny hrace
     CalculateAdditionalStats(players, playerCount);
 
-    // Testy
-    for (int i = 0; i < playerCount; i++) {
-        printf("ID hrace: %d\n", players[i].id);
-        printf("Jmeno hrace: %s\n", players[i].name);
-        printf("Pocet zabiti: %d\n", players[i].kills);
-        printf("Pocet asistenci: %d\n", players[i].assists);
-        printf("Pocet smrti: %d\n", players[i].deaths);
-        printf("Pocet vitezstvi: %d\n", players[i].wins);
-        printf("Pocet proher: %d\n", players[i].losses);
-        printf("Pocet zapasu: %d\n", players[i].matches);
-        printf("Pocet zapasu za cervene: %d\n", players[i].red_count);
-        printf("Pocet zapasu za modre: %d\n", players[i].blue_count);
-        printf("KDA hrace: %.2f\n", players[i].kda);
-        printf("Avg kills hrace: %.2f\n", players[i].avg_kills);
-        printf("Win rate hrace: %.2f\n", players[i].win_rate);
-        printf("---------------------\n");
-    }
-    
     // Zavreni vstupnich souboru
     fclose(record_file);
     fclose(alias_file);
+
+    // Otevreni vystupniho souboru
+    FILE* output_file = fopen(outputFile, "w");
+    if (output_file == NULL) {
+        printf("Nepodarilo se otevrit vystupni soubor %s.\n", outputFile);
+        FreePlayers(players, playerCount);
+        free(matches);
+        exit(EXIT_FAILURE);
+    }
+
+    // Vytvoreni obsahu vystupniho souboru
+    CreateReport(output_file, players, playerCount);
+
+    // Zavreni vystupniho souboru
+    fclose(output_file);
 
     // Uvolneni pameti
     FreePlayers(players, playerCount);
